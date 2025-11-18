@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Ôn Tập Trắc Nghiệm - Design by cô Thuỳ Vinh</title>
+    <style>
+        /* CSS cho giao diện */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Bản quyền chạy chữ */
+        .header-marquee {
+            text-align: center;
+            padding: 10px 0;
+            background-color: #e0f7fa;
+            border-bottom: 3px solid #00bcd4;
+            font-size: 1.2em;
+        }
+        .copyright-text {
+            color: #00796b;
+            font-weight: bold;
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #3f51b5;
+            text-align: center;
+            border-bottom: 2px dashed #c5cae9;
+            padding-bottom: 10px;
+        }
+
+        .question-item {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            transition: box-shadow 0.3s;
+        }
+        .question-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #1a237e;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .options label:hover {
+            background-color: #e3f2fd;
+        }
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        /* Gợi ý */
+        .hint-button {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+        }
+        .hint-button:hover {
+            background-color: #fb8c00;
+        }
+        .hint-content {
+            margin-top: 5px;
+            padding: 8px;
+            border: 1px dashed #ff9800;
+            background-color: #fff3e0;
+            border-radius: 5px;
+            font-style: italic;
+            color: #e65100;
+            display: none;
+            font-size: 0.9em;
+        }
+
+        /* Nút chức năng */
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .controls button {
+            padding: 12px 25px;
+            margin: 0 10px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .controls button:hover {
+            transform: translateY(-2px);
+        }
+
+        #submitBtn {
+            background-color: #4caf50;
+            color: white;
+        }
+        #submitBtn:hover {
+            background-color: #43a047;
+        }
+
+        #reviewBtn {
+            background-color: #2196f3;
+            color: white;
+            display: none;
+        }
+        #reviewBtn:hover {
+            background-color: #1e88e5;
+        }
+
+        #redoBtn {
+            background-color: #9c27b0;
+            color: white;
+            display: none;
+        }
+        #redoBtn:hover {
+            background-color: #8e24aa;
+        }
+
+        /* Kết quả */
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #3f51b5;
+            border-radius: 8px;
+            background-color: #e8eaf6;
+            display: none;
+        }
+        #results h2 {
+            color: #3f51b5;
+            text-align: center;
+            margin-top: 0;
+        }
+        .summary-line {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .correct { color: #4caf50; font-weight: bold; }
+        .wrong { color: #f44336; font-weight: bold; }
+
+        /* Kết luận và Lưu ý */
+        #conclusion {
+            margin-top: 15px;
+            padding: 15px;
+            border-top: 1px dashed #3f51b5;
+            background-color: #fff;
+            border-radius: 5px;
+        }
+        #conclusion h3 {
+            color: #ff9800;
+            margin-top: 0;
+        }
+        .mistake-advice {
+            margin-top: 10px;
+            padding: 10px;
+            border-left: 5px solid #f44336;
+            background-color: #ffebee;
+            font-size: 0.95em;
+        }
+
+        /* Hiển thị kết quả trên câu hỏi */
+        .correct-answer { background-color: #e8f5e9 !important; border-color: #4caf50 !important; }
+        .wrong-answer { background-color: #ffcdd2 !important; border-color: #f44336 !important; }
+        .user-wrong input[type="radio"]:checked + span { color: #f44336; font-weight: bold; }
+        .correct-option { color: #4caf50; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-marquee">
+        <marquee behavior="scroll" direction="left" scrollamount="10" loop="infinite" class="copyright-text">
+            Design by cô Thuỳ Vinh
+        </marquee>
+    </div>
+
+    <div class="container">
+        <h1>📝 BÀI ÔN TẬP TRẮC NGHIỆM CUỐI TUẦN</h1>
+        <p style="text-align: center; font-style: italic; color: #555;">(Phép chia, Bài toán 2 bước tính, Đơn vị mm)</p>
+
+        <form id="quizForm">
+            </form>
+
+        <div class="controls">
+            <button type="button" id="submitBtn" onclick="submitQuiz()">Nộp Bài</button>
+            <button type="button" id="reviewBtn" onclick="reviewQuiz()">Xem Lại Bài Đã Làm</button>
+            <button type="button" id="redoBtn" onclick="redoQuiz()">Làm Lại Bài</button>
+        </div>
+
+        <div id="results">
+            <h2>🎉 KẾT QUẢ BÀI LÀM 🎉</h2>
+            <p class="summary-line">Tổng số câu hỏi: <span id="totalQs"></span></p>
+            <p class="summary-line">Số câu trả lời đúng: <span id="correctCount" class="correct"></span></p>
+            <p class="summary-line">Số câu trả lời sai: <span id="wrongCount" class="wrong"></span></p>
+            
+            <div id="conclusion">
+                
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Dữ liệu câu hỏi
+        const allQuestions = [
+            // CHỦ ĐỀ 4: BÀI TOÁN GIẢI BẰNG HAI BƯỚC TÍNH (Nhận biết)
+            {
+                q: "Trong vườn có 14 cây xoài. Số cây bưởi gấp 2 lần số cây xoài. Tổng số cây trong vườn là?",
+                options: ["42 cây", "24 cây", "14 cây", "28 cây"],
+                answer: "A",
+                hint: "Tìm số cây bưởi trước (14 x 2), sau đó cộng với số cây xoài.",
+                topic: "Bài toán hai bước tính (phép nhân và phép cộng)"
+            },
+            {
+                q: "Hồng có 28 que tính, Lan có 15 que tính. Hồng cho Mai 5 que tính. Hỏi sau khi cho Mai, Hồng còn nhiều hơn Lan bao nhiêu que tính?",
+                options: ["6 que tính", "4 que tính", "10 que tính", "8 que tính"],
+                answer: "D",
+                hint: "Tìm số que tính Hồng còn lại (28 - 5), sau đó tìm hiệu số que tính giữa Hồng và Lan.",
+                topic: "Bài toán hai bước tính (phép trừ và phép trừ)"
+            },
+            {
+                q: "Tổ 1 trồng được 9 cây, tổ 2 trồng được nhiều hơn tổ 1 là 5 cây. Hỏi cả hai tổ trồng được bao nhiêu cây?",
+                options: ["14 cây", "23 cây", "15 cây", "24 cây"],
+                answer: "B",
+                hint: "Tìm số cây tổ 2 trồng được (9 + 5), sau đó tính tổng số cây của cả hai tổ.",
+                topic: "Bài toán hai bước tính (phép cộng và phép cộng)"
+            },
+            {
+                q: "Xe ô tô nhỏ chở được 7 người, xe ô tô to chở được số người gấp 4 lần xe ô tô nhỏ. Hỏi cả hai xe chở được bao nhiêu người?",
+                options: ["28 người", "11 người", "18 người", "35 người"],
+                answer: "D",
+                hint: "Tìm số người xe ô tô to chở được (7 x 4), sau đó tính tổng số người cả hai xe.",
+                topic: "Bài toán hai bước tính (phép nhân và phép cộng)"
+            },
+            {
+                q: "Minh có 45 quyển sách. Dũng ít hơn Minh 10 quyển sách. Dũng chia đều số sách mình có vào 7 ngăn. Hỏi mỗi ngăn có bao nhiêu quyển sách?",
+                options: ["5 quyển sách", "4 quyển sách", "7 quyển sách", "6 quyển sách"],
+                answer: "A",
+                hint: "Tìm số sách Dũng có (45 - 10), sau đó thực hiện phép chia (số sách Dũng có : 7).",
+                topic: "Bài toán hai bước tính (phép trừ và phép chia)"
+            },
+
+            // CHỦ ĐỀ 4: BÀI TOÁN GIẢI BẰNG HAI BƯỚC TÍNH (Thông hiểu)
+            {
+                q: "Người ta đựng 96 cái bánh trong 3 hộp bánh, mỗi hộp bánh có 4 gói bánh. Số cái bánh của mỗi gói bánh là bao nhiêu?",
+                options: ["6 cái", "8 cái", "5 cái", "4 cái"],
+                answer: "B",
+                hint: "Tổng số gói bánh là 3 x 4 = 12 gói. Số bánh trong mỗi gói là 96 : 12.",
+                topic: "Bài toán hai bước tính (phép nhân và phép chia)"
+            },
+            {
+                q: "Minh có một số viên bi chia đều vào 9 túi, mỗi túi có 7 viên bi. Nếu Minh lấy số viên bi đó chia đều vào các túi, mỗi túi có chứa số viên bi bằng số liền trước của 4 thì cần bao nhiêu túi?",
+                options: ["22 túi", "20 túi", "21 túi", "19 túi"],
+                answer: "C",
+                hint: "Số bi Minh có là 9 x 7 = 63 viên. Số liền trước của 4 là 3. Số túi cần là 63 : 3.",
+                topic: "Bài toán hai bước tính (phép nhân và phép chia có điều kiện)"
+            },
+            {
+                q: "Mẹ có 63 quả trứng. Sau khi đem bán thì số trứng giảm đi 3 lần. Hỏi sau khi bán mẹ còn lại bao nhiêu quả trứng?",
+                options: ["21 quả", "60 quả", "30 quả", "28 quả"],
+                answer: "A",
+                hint: "Phép tính cần thực hiện là 63 : 3.",
+                topic: "Phép chia (tìm một phần bằng nhau)"
+            },
+
+            // CHỦ ĐỀ 4: BÀI TOÁN GIẢI BẰNG HAI BƯỚC TÍNH (Vận dụng)
+            {
+                q: "Bạn Tú ban đầu có một số viên bi. Sau khi Tú được Hiếu cho thêm 30 viên bi thì Tú có số viên bi gấp 4 lần số bi ban đầu. Hỏi sau khi Tú được Hiếu cho thêm thì tổng số bi của Tú là bao nhiêu viên?",
+                options: ["40 viên bi", "10 viên bi", "15 viên bi", "45 viên bi"],
+                answer: "A",
+                hint: "Số bi được cho (30 viên) tương ứng với 4 - 1 = 3 lần số bi ban đầu. Tìm số bi ban đầu (30 : 3). Sau đó tìm tổng số bi (số bi ban đầu x 4).",
+                topic: "Bài toán tìm số ban đầu (hiệu và tỉ số)"
+            },
+
+            // CHỦ ĐỀ 4: BÀI TOÁN GIẢI BẰNG HAI BƯỚC TÍNH (Vận dụng cao)
+            {
+                q: "An, Bình và Hoà được cô giáo cho một số nhãn vở. Nếu An cho Bình 6 nhãn vở, Bình lại cho Hoà 4 nhãn vở thì số nhãn vở của mỗi bạn đều bằng 12 cái. Hỏi số nhãn vở lúc đầu của Bình là?",
+                options: ["10", "18", "8", "16"],
+                answer: "A",
+                hint: "Số nhãn vở của Bình sau khi nhận từ An là 12 + 4 = 16 (vì Bình cho Hoà 4 cái). Số nhãn vở ban đầu của Bình là 16 - 6.",
+                topic: "Bài toán tìm số ban đầu (phép cộng và phép trừ ngược)"
+            },
+            {
+                q: "Buổi sáng cửa hàng bán được ít hơn 76kg gạo nhưng lại nhiều hơn 74kg gạo. Số gạo bán được buổi chiều bằng số gạo buổi sáng giảm đi 5 lần. Hỏi buổi chiều cửa hàng đó bán được ít hơn buổi sáng bao nhiêu ki-lô-gam gạo?",
+                options: ["60kg", "50kg", "58kg", "54kg"],
+                answer: "A",
+                hint: "Số gạo buổi sáng là 75kg (vì 74 < Sáng < 76). Số gạo buổi chiều là 75 : 5. Hiệu số là Sáng - Chiều.",
+                topic: "Bài toán hai bước tính (xác định số và phép trừ)"
+            },
+
+            // CHỦ ĐỀ 4: PHÉP CHIA HẾT, PHÉP CHIA CÓ DƯ
+            {
+                q: "Số dư của phép chia 556 : 5 là:",
+                options: ["0", "1", "2", "3"],
+                answer: "B",
+                hint: "Thực hiện phép chia 556 : 5. Chữ số cuối cùng là 6, mà 6 chia 5 dư 1.",
+                topic: "Phép chia có dư"
+            },
+            {
+                q: "Trong một phép chia có số chia là 4. Số nào dưới đây không thể là số dư của phép chia đó?",
+                options: ["1", "2", "3", "4"],
+                answer: "D",
+                hint: "Số dư luôn phải nhỏ hơn số chia. Vì số chia là 4, số dư không thể bằng 4.",
+                topic: "Quy tắc phép chia có dư"
+            },
+            {
+                q: "Kết quả phép chia nào dưới đây nhỏ hơn 20?",
+                options: ["44 : 2", "96 : 3", "66 : 3", "24 : 2"],
+                answer: "A",
+                hint: "44 : 2 = 22; 96 : 3 = 32; 66 : 3 = 22; 24 : 2 = 12. Chọn kết quả nhỏ hơn 20.",
+                topic: "Thực hiện phép chia"
+            },
+            {
+                q: "Phép chia nào dưới đây có kết quả bằng 34?",
+                options: ["68 : 2", "48 : 2", "88 : 2", "68 : 4"],
+                answer: "A",
+                hint: "Thực hiện lần lượt các phép tính: 68 : 2 = 34.",
+                topic: "Thực hiện phép chia"
+            },
+            {
+                q: "Cho phép chia 98 : 4. Thương của phép chia đã cho có chữ số hàng đơn vị là?",
+                options: ["9", "4", "7", "1"],
+                answer: "B",
+                hint: "Thực hiện phép chia: 98 : 4 = 24 (dư 2). Chữ số hàng đơn vị của thương (24) là 4.",
+                topic: "Phép chia có dư và tìm thương"
+            },
+            {
+                q: "Giảm 84 đi 4 lần rồi thêm 23 đơn vị là bao nhiêu?",
+                options: ["43", "44", "21", "23"],
+                answer: "B",
+                hint: "84 giảm đi 4 lần là 84 : 4 = 21. Thêm 23 đơn vị là 21 + 23 = 44.",
+                topic: "Bài toán hai bước tính (phép chia và phép cộng)"
+            },
+            {
+                q: "Một số chia cho 6 thì dư 1. Muốn phép chia đó không còn dư nữa thì số bị chia cần tăng ít nhất mấy đơn vị?",
+                options: ["1 đơn vị", "4 đơn vị", "3 đơn vị", "5 đơn vị"],
+                answer: "D",
+                hint: "Số dư là 1. Để chia hết cho 6, cần tăng thêm 6 - 1 = 5 đơn vị.",
+                topic: "Quy tắc phép chia có dư"
+            },
+
+            // CHỦ ĐỀ 5: MI-LI-MÉT
+            {
+                q: "100mm bằng bao nhiêu cm?",
+                options: ["1", "10", "100", "Không có số thích hợp"],
+                answer: "B",
+                hint: "Quy đổi: 1 cm = 10 mm. Vậy 100 mm = 100 : 10 cm.",
+                topic: "Đổi đơn vị đo độ dài (mm sang cm)"
+            },
+            {
+                q: "42cm bằng bao nhiêu mm?",
+                options: ["42", "4200", "24", "420"],
+                answer: "D",
+                hint: "Quy đổi: 1 cm = 10 mm. Vậy 42 cm = 42 x 10 mm.",
+                topic: "Đổi đơn vị đo độ dài (cm sang mm)"
+            },
+            {
+                q: "Giảm 16cm đi 4 lần được bao nhiêu mi-li-mét?",
+                options: ["4mm", "40mm", "400mm", "4000mm"],
+                answer: "B",
+                hint: "Giảm 16cm đi 4 lần là 16 : 4 = 4cm. Đổi 4cm sang mm.",
+                topic: "Bài toán hai bước tính (phép chia và đổi đơn vị)"
+            },
+            {
+                q: "Gấp 4cm lên 5 lần thì được bao nhiêu mi-li-mét?",
+                options: ["20", "2000", "200", "2"],
+                answer: "C",
+                hint: "Gấp 4cm lên 5 lần là 4 x 5 = 20cm. Đổi 20cm sang mm.",
+                topic: "Bài toán hai bước tính (phép nhân và đổi đơn vị)"
+            },
+            {
+                q: "80mm bằng bao nhiêu xăng-ti-mét?",
+                options: ["8cm", "80cm", "800cm", "8000cm"],
+                answer: "A",
+                hint: "Quy đổi: 1 cm = 10 mm. Vậy 80 mm = 80 : 10 cm.",
+                topic: "Đổi đơn vị đo độ dài (mm sang cm)"
+            },
+            {
+                q: "Đoạn thẳng AB dài 56mm, đoạn thẳng AB dài hơn đoạn thẳng CD 17mm. Hỏi đoạn thẳng CD dài bao nhiêu mm?",
+                options: ["73", "39", "95", "112"],
+                answer: "B",
+                hint: "Vì AB dài hơn CD, nên CD = AB - 17. Phép tính: 56 - 17.",
+                topic: "So sánh và phép trừ đơn vị mm"
+            },
+            {
+                q: "Cào cào tậo nhảy ngày đầu tiên được 11mm. Sau một tuần thì cào cào nhảy xa được gấp 5 lần ngày đầu tiên. Hỏi khi đó cào cào nhảy xa được bao nhiêu mi-li-mét?",
+                options: ["55mm", "16mm", "28mm", "35mm"],
+                answer: "A",
+                hint: "Số mm cào cào nhảy được là 11 x 5.",
+                topic: "Phép nhân đơn vị mm"
+            },
+            {
+                q: "Bạn kiến đi từ nhà đến trường. Bạn ấy đi được 156mm. Quãng đường còn lại kiến phải đi dài 344mm. Hỏi quãng đường bạn kiến đi từ nhà đến trường dài bao nhiêu xăng-ti-mét?",
+                options: ["40cm", "4cm", "60cm", "50cm"],
+                answer: "D",
+                hint: "Tổng quãng đường là 156 + 344 = 500mm. Đổi 500mm sang cm (500 : 10).",
+                topic: "Bài toán hai bước tính (phép cộng và đổi đơn vị)"
+            },
+            {
+                q: "Sợi dây màu đỏ dài 95mm được chia thành 5 đoạn bằng nhau. Sợi dây màu xanh dài 72mm được chia thành 4 đoạn bằng nhau. Hỏi trong mỗi đoạn dây, mỗi đoạn dây màu nào dài hơn?",
+                options: ["Đoạn dây màu xanh", "Cả hai đoạn dây bằng nhau", "Không so sánh được chiều dài hai đoạn dây", "Đoạn dây màu đỏ"],
+                answer: "D",
+                hint: "Đỏ: 95 : 5 = 19mm. Xanh: 72 : 4 = 18mm. So sánh 19mm và 18mm.",
+                topic: "Bài toán hai bước tính (phép chia và so sánh)"
+            },
+            {
+                q: "Đoạn thẳng MN bằng đoạn thẳng PQ và bằng 2cm. Đoạn thẳng NP dài hơn đoạn thẳng PQ là 15mm. Hỏi đường gấp khúc MNPQ dài bao nhiêu mi-lu-mét?",
+                options: ["55mm", "19mm", "75mm", "115mm"],
+                answer: "C",
+                hint: "Đổi 2cm = 20mm. MN = 20mm, PQ = 20mm. NP = 20 + 15 = 35mm. Tổng = MN + NP + PQ.",
+                topic: "Bài toán hai bước tính (đổi đơn vị và phép cộng)"
+            },
+            {
+                q: "Có 8 lá cờ xếp thẳng hàng, biết rằng khoảng cách giữa hai lá cờ gần nhau là 200mm. Hỏi khoảng cách từ lá cờ đầu tiên đến lá cờ cuối cùng bằng bao nhiêu xăng-ti-mét?",
+                options: ["140cm", "1600mm", "16cm", "160cm"],
+                answer: "A",
+                hint: "Có 8 lá cờ nên có 8 - 1 = 7 khoảng cách. Tổng khoảng cách là 7 x 200mm = 1400mm. Đổi 1400mm sang cm (chia cho 10).",
+                topic: "Bài toán khoảng cách (phép nhân và đổi đơn vị)"
+            },
+            {
+                q: "Chọn đáp án đúng để điền vào ô trống: 1m – 5dm – 40cm + 141mm ..?.. 240mm",
+                options: ["bằng", "dài hơn", "ngắn hơn", "không so sánh được"],
+                answer: "B",
+                hint: "Đổi về mm: 1000mm - 500mm - 400mm + 141mm = 241mm. So sánh 241mm và 240mm.",
+                topic: "Bài toán so sánh đơn vị đo độ dài phức hợp"
+            }
+        ];
+
+        let currentQuestions = [];
+        let userAnswers = {};
+
+        // Hàm xáo trộn mảng
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Hàm khởi tạo bài quiz
+        function loadQuiz() {
+            // Chọn 25 câu hỏi và xáo trộn thứ tự
+            currentQuestions = [...allQuestions];
+            shuffleArray(currentQuestions);
+            currentQuestions = currentQuestions.slice(0, 25); // Chỉ lấy 25 câu
+
+            const quizForm = document.getElementById('quizForm');
+            quizForm.innerHTML = '';
+            userAnswers = {};
+
+            currentQuestions.forEach((qItem, index) => {
+                const qNum = index + 1;
+                const options = [...qItem.options];
+                
+                // Xáo trộn đáp án lựa chọn
+                shuffleArray(options);
+
+                const optionHTML = options.map((option, optIndex) => {
+                    // Tìm chữ cái đáp án gốc (A, B, C, D)
+                    const originalAnswerIndex = qItem.options.indexOf(option);
+                    const optionLetter = String.fromCharCode(65 + originalAnswerIndex); 
+                    
+                    return `
+                        <label>
+                            <input type="radio" name="q${qNum}" value="${optionLetter}">
+                            <span id="q${qNum}opt${optionLetter}">${optionLetter}. ${option}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-item';
+                questionDiv.id = `q${qNum}-item`;
+                questionDiv.innerHTML = `
+                    <div class="question-text">Câu ${qNum}. ${qItem.q}</div>
+                    <div class="options" id="options-q${qNum}">${optionHTML}</div>
+                    <button type="button" class="hint-button" onclick="toggleHint(${qNum})">Gợi ý</button>
+                    <div class="hint-content" id="hint-q${qNum}">${qItem.hint}</div>
+                `;
+                quizForm.appendChild(questionDiv);
+            });
+
+            // Ẩn các nút kết quả và nút xem lại
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('reviewBtn').style.display = 'none';
+            document.getElementById('redoBtn').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'block';
+            document.getElementById('quizForm').classList.remove('finished');
+        }
+
+        // Hàm hiện/ẩn gợi ý
+        function toggleHint(qNum) {
+            const hint = document.getElementById(`hint-q${qNum}`);
+            if (hint.style.display === 'none' || hint.style.display === '') {
+                hint.style.display = 'block';
+            } else {
+                hint.style.display = 'none';
+            }
+        }
+
+        // Hàm nộp bài
+        function submitQuiz() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            const mistakes = {}; // Lưu trữ lỗi theo chủ đề
+
+            for (let i = 0; i < currentQuestions.length; i++) {
+                const qNum = i + 1;
+                const question = currentQuestions[i];
+                const selectedOption = document.querySelector(`input[name="q${qNum}"]:checked`);
+                const questionDiv = document.getElementById(`q${qNum}-item`);
+                
+                // Lưu đáp án người dùng
+                userAnswers[qNum] = selectedOption ? selectedOption.value : null;
+
+                // Vô hiệu hóa input và ẩn gợi ý sau khi nộp
+                document.querySelectorAll(`input[name="q${qNum}"]`).forEach(input => {
+                    input.disabled = true;
+                });
+                document.querySelector(`#q${qNum}-item .hint-button`).style.display = 'none';
+                document.getElementById(`hint-q${qNum}`).style.display = 'none';
+
+
+                // Kiểm tra đáp án
+                if (selectedOption && selectedOption.value === question.answer) {
+                    correctCount++;
+                    questionDiv.classList.add('correct-answer');
+                    questionDiv.classList.remove('wrong-answer');
+                } else {
+                    wrongCount++;
+                    questionDiv.classList.add('wrong-answer');
+                    questionDiv.classList.remove('correct-answer');
+
+                    // Thêm lỗi vào danh sách
+                    if (question.topic) {
+                        if (!mistakes[question.topic]) {
+                            mistakes[question.topic] = [];
+                        }
+                        mistakes[question.topic].push(qNum);
+                    }
+
+                    // Đánh dấu đáp án đúng
+                    const correctAnswerSpan = document.getElementById(`q${qNum}opt${question.answer}`);
+                    if (correctAnswerSpan) {
+                         correctAnswerSpan.classList.add('correct-option');
+                         // Nếu người dùng trả lời sai, đánh dấu đáp án sai của họ
+                         if (selectedOption) {
+                             selectedOption.parentNode.querySelector('span').classList.add('user-wrong');
+                         }
+                    }
+                }
+            }
+            
+            // Hiển thị kết quả
+            document.getElementById('totalQs').textContent = currentQuestions.length;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('wrongCount').textContent = wrongCount;
+
+            // Xây dựng kết luận
+            const conclusionDiv = document.getElementById('conclusion');
+            let conclusionHTML = '<h3>✨ Lời nhắn từ cô Thùy Vinh ✨</h3>';
+            
+            if (wrongCount === 0) {
+                conclusionHTML += '<p style="color:#4caf50; font-weight:bold;">Tuyệt vời! Em đã trả lời đúng hết tất cả các câu hỏi. Hãy tiếp tục phát huy nhé!</p>';
+            } else if (wrongCount <= currentQuestions.length / 3) {
+                conclusionHTML += '<p style="color:#ff9800; font-weight:bold;">Rất tốt! Em chỉ sai một vài câu. Hãy ôn tập kỹ các chủ đề sau để đạt điểm tuyệt đối nhé!</p>';
+            } else {
+                conclusionHTML += '<p style="color:#f44336; font-weight:bold;">Cần cố gắng hơn! Em hãy xem lại bài thật kỹ và tập trung ôn tập những phần sau:</p>';
+            }
+
+            // Lưu ý đối với các nội dung liên quan đến câu hỏi có đáp án trả lời sai
+            for (const topic in mistakes) {
+                conclusionHTML += `
+                    <div class="mistake-advice">
+                        <p>💡 **Chủ đề cần ôn tập lại:** **${topic}** (Sai ở câu: ${mistakes[topic].join(', ')})</p>
+                        <p><em>Lời khuyên:</em> Xem lại kiến thức về ${topic.toLowerCase()}.</p>
+                    </div>
+                `;
+            }
+
+            conclusionDiv.innerHTML = conclusionHTML;
+            document.getElementById('results').style.display = 'block';
+
+            // Hiển thị nút xem lại và làm lại
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('reviewBtn').style.display = 'block';
+            document.getElementById('redoBtn').style.display = 'block';
+            document.getElementById('quizForm').classList.add('finished');
+        }
+
+        // Hàm xem lại bài đã làm
+        function reviewQuiz() {
+            for (let i = 0; i < currentQuestions.length; i++) {
+                const qNum = i + 1;
+                const question = currentQuestions[i];
+                const questionDiv = document.getElementById(`q${qNum}-item`);
+                
+                // Bỏ đánh dấu màu để làm nổi bật lại
+                questionDiv.classList.remove('correct-answer', 'wrong-answer');
+                
+                // Đánh dấu lại theo kết quả
+                if (userAnswers[qNum] === question.answer) {
+                    questionDiv.classList.add('correct-answer');
+                } else {
+                    questionDiv.classList.add('wrong-answer');
+                }
+
+                // Hiển thị đáp án đúng (màu xanh lá)
+                document.querySelectorAll(`#options-q${qNum} span`).forEach(span => {
+                    span.classList.remove('correct-option', 'user-wrong');
+                });
+                
+                const correctAnswerSpan = document.getElementById(`q${qNum}opt${question.answer}`);
+                if (correctAnswerSpan) {
+                     correctAnswerSpan.classList.add('correct-option');
+                }
+                
+                // Đánh dấu đáp án người dùng đã chọn (cho câu trả lời sai - màu đỏ)
+                document.querySelectorAll(`input[name="q${qNum}"]`).forEach(input => {
+                    if (input.checked && input.value !== question.answer) {
+                        input.parentNode.querySelector('span').classList.add('user-wrong');
+                    }
+                });
+            }
+        }
+
+        // Hàm làm lại bài
+        function redoQuiz() {
+            loadQuiz(); // Tải lại quiz, tự động xáo trộn câu hỏi
+            // Đảm bảo nút gợi ý được hiện lại
+            document.querySelectorAll('.hint-button').forEach(btn => btn.style.display = 'block');
+        }
+
+        // Tải quiz khi trang web được mở
+        window.onload = loadQuiz;
+    </script>
+
+</body>
+</html>
